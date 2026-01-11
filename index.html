@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal RSS feed viewer - offline-first PWA">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>Rissy - RSS Reader</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>R</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo">Rissy</h1>
+      </div>
+      <div class="header-center">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="/ to search..."
+          aria-label="Search articles"
+        >
+      </div>
+      <div class="header-right">
+        <button id="btn-refresh" class="btn btn-icon" title="Refresh feeds (r)">
+          <span class="icon">↻</span>
+        </button>
+        <button id="btn-add-feed" class="btn btn-icon" title="Add feed">
+          <span class="icon">+</span>
+        </button>
+        <button id="btn-help" class="btn btn-icon" title="Keyboard shortcuts (?)">
+          <span class="icon">?</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tag bar -->
+    <nav class="tag-bar" id="tag-bar">
+      <button class="tag active" data-tag="all">
+        All <span class="badge" id="badge-all">0</span>
+      </button>
+      <!-- Tags dynamically inserted here -->
+    </nav>
+
+    <!-- Main content -->
+    <main class="main">
+      <!-- Feed sidebar -->
+      <aside class="sidebar" id="feed-sidebar">
+        <div class="sidebar-header">
+          <span>Feeds</span>
+          <div class="sidebar-actions">
+            <button id="btn-import-opml" class="btn-small" title="Import OPML">Import</button>
+            <button id="btn-export-opml" class="btn-small" title="Export OPML">Export</button>
+          </div>
+        </div>
+        <ul class="feed-list" id="feed-list">
+          <!-- Feeds dynamically inserted here -->
+        </ul>
+      </aside>
+
+      <!-- Article list -->
+      <section class="article-section">
+        <div class="article-header">
+          <span id="current-view">All Articles</span>
+          <span class="article-count" id="article-count">0 unread</span>
+        </div>
+        <ul class="article-list" id="article-list">
+          <!-- Articles dynamically inserted here -->
+        </ul>
+        <div class="empty-state" id="empty-state" hidden>
+          <p>No articles to display</p>
+          <p class="hint">Add a feed to get started</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Status bar -->
+    <footer class="status-bar" id="status-bar">
+      <span id="status-message">Ready</span>
+      <span id="status-online" class="status-indicator online">Online</span>
+    </footer>
+
+    <!-- Add feed modal -->
+    <dialog id="add-feed-modal" class="modal">
+      <div class="modal-content">
+        <h2>Add Feed</h2>
+        <form id="add-feed-form">
+          <div class="form-group">
+            <label for="feed-url">Feed URL</label>
+            <input
+              type="url"
+              id="feed-url"
+              placeholder="https://example.com/feed.xml"
+              required
+            >
+          </div>
+          <div class="form-group">
+            <label for="feed-tags">Tags (comma-separated)</label>
+            <input
+              type="text"
+              id="feed-tags"
+              placeholder="tech, news"
+            >
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="btn-cancel-add">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Feed</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Help modal -->
+    <dialog id="help-modal" class="modal">
+      <div class="modal-content modal-wide">
+        <h2>Keyboard Shortcuts</h2>
+        <div class="shortcuts-grid">
+          <div class="shortcut-group">
+            <h3>Navigation</h3>
+            <dl>
+              <dt><kbd>j</kbd></dt><dd>Next article</dd>
+              <dt><kbd>k</kbd></dt><dd>Previous article</dd>
+              <dt><kbd>n</kbd></dt><dd>Next unread</dd>
+              <dt><kbd>o</kbd> / <kbd>Enter</kbd></dt><dd>Expand/collapse</dd>
+              <dt><kbd>v</kbd></dt><dd>Open original</dd>
+            </dl>
+          </div>
+          <div class="shortcut-group">
+            <h3>Actions</h3>
+            <dl>
+              <dt><kbd>m</kbd></dt><dd>Toggle read/unread</dd>
+              <dt><kbd>r</kbd></dt><dd>Refresh feeds</dd>
+              <dt><kbd>/</kbd></dt><dd>Search</dd>
+              <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+              <dt><kbd>Esc</kbd></dt><dd>Close/clear</dd>
+            </dl>
+          </div>
+          <div class="shortcut-group">
+            <h3>Views</h3>
+            <dl>
+              <dt><kbd>g</kbd> <kbd>a</kbd></dt><dd>All articles</dd>
+              <dt><kbd>g</kbd> <kbd>u</kbd></dt><dd>Unread only</dd>
+              <dt><kbd>g</kbd> <kbd>t</kbd></dt><dd>Focus tags</dd>
+              <dt><kbd>g</kbd> <kbd>f</kbd></dt><dd>Focus feeds</dd>
+            </dl>
+          </div>
+        </div>
+        <button class="btn btn-secondary modal-close" id="btn-close-help">Close</button>
+      </div>
+    </dialog>
+
+    <!-- OPML import input (hidden) -->
+    <input type="file" id="opml-import" accept=".opml,.xml" hidden>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "Rissy - RSS Reader",
+  "short_name": "Rissy",
+  "description": "Personal RSS feed viewer - offline-first PWA",
+  "version": "1.0.0",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#1a1a1a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["news", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Add Feed",
+      "url": "/?action=add",
+      "description": "Add a new RSS feed"
+    }
+  ]
+}

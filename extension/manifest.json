@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Rissy Full Article Fetcher",
+  "short_name": "Rissy Fetch",
+  "description": "Fetches full article content for the Rissy RSS Reader, bypassing CORS restrictions",
+  "version": "1.0.0",
+
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+
+  "permissions": [
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "externally_connectable": {
+    "matches": [
+      "http://localhost:*/*",
+      "http://127.0.0.1:*/*",
+      "https://localhost:*/*",
+      "https://127.0.0.1:*/*"
+    ]
+  },
+
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    },
+    "default_title": "Rissy Full Article Fetcher"
+  }
+}
